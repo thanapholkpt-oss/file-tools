@@ -53,6 +53,10 @@
           <span data-i18n="image.upload.limit" class="mt-2 text-sm text-slate-500">JPG, PNG หรือ TIFF · สูงสุด 50 MB</span>
           <input id="imageFile" type="file" accept="image/jpeg,image/png,image/tiff,.jpg,.jpeg,.png,.tif,.tiff" class="hidden">
         </label>
+        <section class="mt-4 rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 data-i18n="image.help.title" class="font-bold text-slate-900">วิธีใช้เครื่องมือแปลงภาพ</h2>
+          <p data-i18n="image.help.description" class="mt-2 text-sm leading-6 text-slate-600">เลือกภาพ JPG, PNG หรือ TIFF ขนาดไม่เกิน 50 MB จากอุปกรณ์ของคุณ จากนั้นเลือกรูปแบบผลลัพธ์แล้วกดแปลงเพื่อดาวน์โหลด ภาพจะประมวลผลในเบราว์เซอร์ของคุณและไม่ถูกอัปโหลดไปยังเซิร์ฟเวอร์ สำหรับไฟล์ TIFF หลายหน้า ระบบจะแปลงเฉพาะหน้าแรก</p>
+        </section>
         <div id="imagePreviewWrap" class="mt-4 hidden rounded-xl border border-slate-200 bg-white p-4">
           <p id="imageFileInfo" class="mb-3 truncate text-sm font-semibold text-slate-700"></p>
           <canvas id="imagePreview" class="mx-auto max-h-80 max-w-full object-contain"></canvas>
