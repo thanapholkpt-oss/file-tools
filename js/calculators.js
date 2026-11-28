@@ -18,41 +18,41 @@ function formatNumber(value) {
   return new Intl.NumberFormat(locale, { maximumSignificantDigits: 10 }).format(value);
 }
 
-basicForm.addEventListener('input', () => showCalculatorMessage(basicResult, ''));
-basicForm.addEventListener('change', () => showCalculatorMessage(basicResult, ''));
-unitForm.addEventListener('input', () => showCalculatorMessage(unitResult, ''));
-unitForm.addEventListener('change', () => showCalculatorMessage(unitResult, ''));
+if (basicForm && basicResult) {
+  basicForm.addEventListener('input', () => showCalculatorMessage(basicResult, ''));
+  basicForm.addEventListener('change', () => showCalculatorMessage(basicResult, ''));
 
-basicForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const firstText = document.getElementById('basicFirst').value;
-  const secondText = document.getElementById('basicSecond').value;
-  const first = Number(firstText);
-  const second = Number(secondText);
-  if (!firstText || !secondText || !Number.isFinite(first) || !Number.isFinite(second)) {
-    showCalculatorMessage(basicResult, t('calc.error.number'), true);
-    return;
-  }
-
-  const operator = document.getElementById('basicOperator').value;
-  let result;
-  if (operator === 'add') result = first + second;
-  else if (operator === 'subtract') result = first - second;
-  else if (operator === 'multiply') result = first * second;
-  else if (operator === 'divide') {
-    if (second === 0) {
-      showCalculatorMessage(basicResult, t('calc.error.divideZero'), true);
+  basicForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const firstText = document.getElementById('basicFirst').value;
+    const secondText = document.getElementById('basicSecond').value;
+    const first = Number(firstText);
+    const second = Number(secondText);
+    if (!firstText || !secondText || !Number.isFinite(first) || !Number.isFinite(second)) {
+      showCalculatorMessage(basicResult, t('calc.error.number'), true);
       return;
     }
-    result = first / second;
-  }
 
-  if (!Number.isFinite(result)) {
-    showCalculatorMessage(basicResult, t('calc.error.number'), true);
-    return;
-  }
-  showCalculatorMessage(basicResult, t('calc.basic.result', { value: formatNumber(result) }));
-});
+    const operator = document.getElementById('basicOperator').value;
+    let result;
+    if (operator === 'add') result = first + second;
+    else if (operator === 'subtract') result = first - second;
+    else if (operator === 'multiply') result = first * second;
+    else if (operator === 'divide') {
+      if (second === 0) {
+        showCalculatorMessage(basicResult, t('calc.error.divideZero'), true);
+        return;
+      }
+      result = first / second;
+    }
+
+    if (!Number.isFinite(result)) {
+      showCalculatorMessage(basicResult, t('calc.error.number'), true);
+      return;
+    }
+    showCalculatorMessage(basicResult, t('calc.basic.result', { value: formatNumber(result) }));
+  });
+}
 
 const unitDefinitions = {
   length: {
@@ -113,39 +113,43 @@ function fromCelsius(value, unit) {
   return value;
 }
 
-unitCategory.addEventListener('change', populateUnits);
-populateUnits();
+if (unitForm && unitResult && unitCategory && unitAmount && unitFrom && unitTo) {
+  unitForm.addEventListener('input', () => showCalculatorMessage(unitResult, ''));
+  unitForm.addEventListener('change', () => showCalculatorMessage(unitResult, ''));
+  unitCategory.addEventListener('change', populateUnits);
+  populateUnits();
 
-unitForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const amountText = unitAmount.value;
-  const amount = Number(amountText);
-  if (!amountText || !Number.isFinite(amount)) {
-    showCalculatorMessage(unitResult, t('unit.error.number'), true);
-    return;
-  }
-
-  const definition = unitDefinitions[unitCategory.value];
-  const from = definition.units.find(unit => unit.value === unitFrom.value);
-  const to = definition.units.find(unit => unit.value === unitTo.value);
-  let result;
-  if (unitCategory.value === 'temperature') {
-    const celsius = toCelsius(amount, from.value);
-    if (celsius < -273.15) {
-      showCalculatorMessage(unitResult, t('unit.error.absoluteZero'), true);
+  unitForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const amountText = unitAmount.value;
+    const amount = Number(amountText);
+    if (!amountText || !Number.isFinite(amount)) {
+      showCalculatorMessage(unitResult, t('unit.error.number'), true);
       return;
     }
-    result = fromCelsius(celsius, to.value);
-  } else {
-    result = amount * from.factor / to.factor;
-  }
 
-  if (!Number.isFinite(result)) {
-    showCalculatorMessage(unitResult, t('unit.error.number'), true);
-    return;
-  }
-  showCalculatorMessage(unitResult, t('unit.result', {
-    value: formatNumber(result),
-    unit: to.symbol
-  }));
-});
+    const definition = unitDefinitions[unitCategory.value];
+    const from = definition.units.find(unit => unit.value === unitFrom.value);
+    const to = definition.units.find(unit => unit.value === unitTo.value);
+    let result;
+    if (unitCategory.value === 'temperature') {
+      const celsius = toCelsius(amount, from.value);
+      if (celsius < -273.15) {
+        showCalculatorMessage(unitResult, t('unit.error.absoluteZero'), true);
+        return;
+      }
+      result = fromCelsius(celsius, to.value);
+    } else {
+      result = amount * from.factor / to.factor;
+    }
+
+    if (!Number.isFinite(result)) {
+      showCalculatorMessage(unitResult, t('unit.error.number'), true);
+      return;
+    }
+    showCalculatorMessage(unitResult, t('unit.result', {
+      value: formatNumber(result),
+      unit: to.symbol
+    }));
+  });
+}

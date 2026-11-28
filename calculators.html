@@ -41,71 +41,25 @@
     </nav>
   </header>
 
-  <main class="mx-auto flex-1 max-w-5xl px-5 py-10">
-    <div class="mb-8 text-center">
+  <main class="mx-auto flex-1 max-w-6xl px-5 py-12">
+    <div class="mx-auto mb-10 max-w-2xl text-center">
       <h1 data-i18n="calc.page.heading" class="text-3xl font-bold text-slate-900 md:text-4xl">เครื่องคำนวณออนไลน์</h1>
-      <p data-i18n="calc.page.description" class="mt-3 text-slate-500">คำนวณตัวเลขทั่วไปและแปลงหน่วยได้ในหน้าเดียว</p>
+      <p data-i18n="calc.page.description" class="mt-3 text-slate-500">เลือกเครื่องมือคำนวณที่ต้องการใช้งาน</p>
     </div>
-    <div class="grid gap-6 lg:grid-cols-2">
-      <section id="basic" class="h-fit rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
-        <h2 data-i18n="calc.basic.title" class="text-xl font-bold text-slate-900">เครื่องคิดเลขพื้นฐาน</h2>
-        <p data-i18n="calc.basic.description" class="mt-2 text-sm leading-6 text-slate-600">กรอกตัวเลขสองค่า แล้วเลือกการคำนวณที่ต้องการ</p>
-        <form id="basicCalculator" class="mt-5 space-y-4">
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label for="basicFirst" data-i18n="calc.basic.first" class="mb-1 block text-sm font-semibold text-slate-700">ตัวเลขที่ 1</label>
-              <input id="basicFirst" type="number" step="any" inputmode="decimal" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-amber-500 focus:outline-none">
-            </div>
-            <div>
-              <label for="basicSecond" data-i18n="calc.basic.second" class="mb-1 block text-sm font-semibold text-slate-700">ตัวเลขที่ 2</label>
-              <input id="basicSecond" type="number" step="any" inputmode="decimal" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-amber-500 focus:outline-none">
-            </div>
-          </div>
-          <div>
-            <label for="basicOperator" data-i18n="calc.basic.operator" class="mb-1 block text-sm font-semibold text-slate-700">การคำนวณ</label>
-            <select id="basicOperator" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3">
-              <option value="add" data-i18n="calc.basic.add">บวก (+)</option>
-              <option value="subtract" data-i18n="calc.basic.subtract">ลบ (−)</option>
-              <option value="multiply" data-i18n="calc.basic.multiply">คูณ (×)</option>
-              <option value="divide" data-i18n="calc.basic.divide">หาร (÷)</option>
-            </select>
-          </div>
-          <button type="submit" data-i18n="calc.basic.submit" class="w-full rounded-xl bg-amber-600 px-4 py-3 font-bold text-white transition hover:bg-amber-700">คำนวณ</button>
-          <p id="basicResult" role="status" aria-live="polite" class="min-h-6 text-sm font-semibold text-slate-700"></p>
-        </form>
-      </section>
-
-      <section id="unit" class="h-fit rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
-        <h2 data-i18n="unit.title" class="text-xl font-bold text-slate-900">แปลงหน่วย</h2>
-        <p data-i18n="unit.description" class="mt-2 text-sm leading-6 text-slate-600">แปลงหน่วยความยาว น้ำหนัก และอุณหภูมิ</p>
-        <form id="unitConverter" class="mt-5 space-y-4">
-          <div>
-            <label for="unitCategory" data-i18n="unit.category" class="mb-1 block text-sm font-semibold text-slate-700">ประเภทหน่วย</label>
-            <select id="unitCategory" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3">
-              <option value="length" data-i18n="unit.length">ความยาว</option>
-              <option value="mass" data-i18n="unit.mass">น้ำหนัก</option>
-              <option value="temperature" data-i18n="unit.temperature">อุณหภูมิ</option>
-            </select>
-          </div>
-          <div>
-            <label for="unitAmount" data-i18n="unit.amount" class="mb-1 block text-sm font-semibold text-slate-700">จำนวน</label>
-            <input id="unitAmount" type="number" step="any" inputmode="decimal" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-amber-500 focus:outline-none">
-          </div>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label for="unitFrom" data-i18n="unit.from" class="mb-1 block text-sm font-semibold text-slate-700">จาก</label>
-              <select id="unitFrom" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3"></select>
-            </div>
-            <div>
-              <label for="unitTo" data-i18n="unit.to" class="mb-1 block text-sm font-semibold text-slate-700">เป็น</label>
-              <select id="unitTo" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3"></select>
-            </div>
-          </div>
-          <button type="submit" data-i18n="unit.submit" class="w-full rounded-xl bg-amber-600 px-4 py-3 font-bold text-white transition hover:bg-amber-700">แปลงหน่วย</button>
-          <p id="unitResult" role="status" aria-live="polite" class="min-h-6 text-sm font-semibold text-slate-700"></p>
-        </form>
-      </section>
-    </div>
+    <section data-i18n-aria-label="home.category.calculators.aria" aria-label="เครื่องมือคำนวณ" class="grid gap-5 md:grid-cols-2">
+      <article class="flex flex-col rounded-2xl border border-amber-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-2xl" aria-hidden="true">🧮</span>
+        <h2 data-i18n="home.basic.title" class="mt-5 text-xl font-bold text-slate-900">เครื่องคิดเลขพื้นฐาน</h2>
+        <p data-i18n="home.basic.description" class="mt-2 flex-1 text-sm leading-6 text-slate-600">คำนวณบวก ลบ คูณ และหาร</p>
+        <a href="basic-calculator.html" data-i18n="home.basic.open" class="mt-5 rounded-xl bg-amber-600 px-4 py-3 text-center font-bold text-white transition hover:bg-amber-700">เปิดเครื่องคิดเลข</a>
+      </article>
+      <article class="flex flex-col rounded-2xl border border-amber-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-2xl" aria-hidden="true">📏</span>
+        <h2 data-i18n="home.unit.title" class="mt-5 text-xl font-bold text-slate-900">แปลงหน่วย</h2>
+        <p data-i18n="home.unit.description" class="mt-2 flex-1 text-sm leading-6 text-slate-600">แปลงหน่วยความยาว น้ำหนัก และอุณหภูมิ</p>
+        <a href="unit-converter.html" data-i18n="home.unit.open" class="mt-5 rounded-xl bg-amber-600 px-4 py-3 text-center font-bold text-white transition hover:bg-amber-700">เปิดเครื่องมือแปลงหน่วย</a>
+      </article>
+    </section>
   </main>
   <footer class="border-t border-slate-200 bg-white">
     <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between">
@@ -128,7 +82,6 @@
       </div>
     </div>
   </footer>
-  <script src="js/i18n.js?v=footer-20261128"></script>
-  <script src="js/calculators.js"></script>
+  <script src="js/i18n.js?v=tools-20261128"></script>
 </body>
 </html>

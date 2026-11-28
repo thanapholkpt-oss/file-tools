@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page.savings.title">Savings Calculator - Everyday Tools</title>
+  <link rel="icon" type="image/svg+xml" href="assets/everyday-tools.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+      <a href="index.html" class="flex items-center gap-3 font-bold text-slate-900">
+        <img src="assets/everyday-tools.svg" alt="" aria-hidden="true" class="h-10 w-10">
+        Everyday <span class="text-blue-600">Tools</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <span data-i18n="common.privacy" class="hidden rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700 sm:inline">ประมวลผลในเครื่อง · ไฟล์ไม่ถูกอัปโหลด</span>
+        <label class="sr-only" for="languageSelect" data-i18n="common.chooseLanguage">เลือกภาษา</label>
+        <select id="languageSelect" data-i18n-aria-label="common.chooseLanguage" class="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-semibold text-slate-700">
+          <option value="th">ไทย</option>
+          <option value="en">English</option>
+        </select>
+        <label class="sr-only" for="themeSelect" data-i18n="common.chooseTheme">เลือกธีม</label>
+        <select id="themeSelect" data-i18n-aria-label="common.chooseTheme" class="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-semibold text-slate-700">
+          <option value="system" data-i18n="theme.system">ตามระบบ</option>
+          <option value="light" data-i18n="theme.light">สว่าง</option>
+          <option value="dark" data-i18n="theme.dark">มืด</option>
+        </select>
+      </div>
+    </div>
+    <nav data-i18n-aria-label="nav.aria" aria-label="เมนูหมวดหมู่เครื่องมือ" class="mx-auto max-w-6xl overflow-x-auto px-5">
+      <div class="flex min-w-max border-t border-slate-100">
+        <a href="index.html" data-i18n="nav.home" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-blue-700">หน้าแรก</a>
+        <a href="files.html" data-i18n="nav.files" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-blue-700">แปลงไฟล์</a>
+        <a href="calculators.html" data-i18n="nav.calculators" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-amber-700">คำนวณ</a>
+        <a href="health.html" data-i18n="nav.health" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-emerald-700">สุขภาพ</a>
+        <a href="finance.html" aria-current="page" data-i18n="nav.finance" class="border-b-2 border-violet-600 px-4 py-3 text-sm font-bold text-violet-700">การเงิน</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto flex-1 max-w-5xl px-5 py-10">
+    <a href="finance.html" data-i18n="nav.finance" class="mb-6 inline-block font-semibold text-violet-700 hover:underline">การเงิน</a>
+    <div class="mb-8 text-center">
+      <h1 data-i18n="finance.savings.title" class="text-3xl font-bold text-slate-900 md:text-4xl">เงินออมและดอกเบี้ยทบต้น</h1>
+      <p data-i18n="finance.savings.description" class="mt-3 text-slate-500">ประเมินยอดเงินในอนาคตจากเงินต้น เงินฝากรายเดือน และอัตราดอกเบี้ย</p>
+    </div>
+    <section class="mx-auto h-fit max-w-2xl rounded-2xl border border-violet-200 bg-white p-6 shadow-sm">
+      <form id="savingsCalculator" class="space-y-4">
+        <div>
+          <label for="savingsPrincipal" data-i18n="finance.principal" class="mb-1 block text-sm font-semibold text-slate-700">เงินต้น (บาท)</label>
+          <input id="savingsPrincipal" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-violet-500 focus:outline-none">
+        </div>
+        <div>
+          <label for="monthlyDeposit" data-i18n="finance.monthly" class="mb-1 block text-sm font-semibold text-slate-700">เงินฝากเพิ่มต่อเดือน (บาท)</label>
+          <input id="monthlyDeposit" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-violet-500 focus:outline-none">
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="savingsRate" data-i18n="finance.rate" class="mb-1 block text-sm font-semibold text-slate-700">อัตราดอกเบี้ยต่อปี (%)</label>
+            <input id="savingsRate" type="number" min="0" max="100" step="0.01" inputmode="decimal" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-violet-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="savingsYears" data-i18n="finance.years" class="mb-1 block text-sm font-semibold text-slate-700">ระยะเวลา (ปี)</label>
+            <input id="savingsYears" type="number" min="1" max="80" step="1" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-violet-500 focus:outline-none">
+          </div>
+        </div>
+        <button type="submit" data-i18n="finance.savings.submit" class="w-full rounded-xl bg-violet-600 px-4 py-3 font-bold text-white transition hover:bg-violet-700">คำนวณเงินออม</button>
+      </form>
+      <div id="savingsResult" aria-live="polite" class="mt-4 hidden space-y-2 rounded-xl bg-violet-50 p-4 text-sm font-semibold text-violet-900">
+        <p id="savingsBalance"></p>
+        <p id="savingsContributions"></p>
+        <p id="savingsInterest"></p>
+      </div>
+      <p id="savingsError" role="alert" class="mt-3 hidden text-sm text-red-600"></p>
+      <p data-i18n="finance.savings.note" class="mt-4 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-500">คำนวณดอกเบี้ยทบต้นรายเดือน โดยสมมติว่าฝากเงินเพิ่มปลายเดือน ไม่รวมภาษี ค่าธรรมเนียม หรือการเปลี่ยนแปลงอัตราดอกเบี้ย</p>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/everyday-tools.svg" alt="" aria-hidden="true" class="h-10 w-10">
+        <div>
+          <p class="font-bold text-slate-900">Everyday <span class="text-blue-600">Tools</span></p>
+          <p data-i18n="footer.description" class="text-sm text-slate-500">เครื่องมือใช้ง่ายสำหรับทุกวัน</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <p data-i18n="footer.privacy" class="text-sm text-slate-500">ประมวลผลบนอุปกรณ์ของคุณ ไฟล์จะไม่ถูกอัปโหลด</p>
+        <nav data-i18n-aria-label="footer.nav.aria" aria-label="ลิงก์หมวดหมู่เครื่องมือ" class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-slate-600">
+          <a href="index.html" data-i18n="nav.home" class="hover:text-blue-700">หน้าแรก</a>
+          <a href="files.html" data-i18n="nav.files" class="hover:text-blue-700">แปลงไฟล์</a>
+          <a href="calculators.html" data-i18n="nav.calculators" class="hover:text-amber-700">คำนวณ</a>
+          <a href="health.html" data-i18n="nav.health" class="hover:text-emerald-700">สุขภาพ</a>
+          <a href="finance.html" data-i18n="nav.finance" class="hover:text-violet-700">การเงิน</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="js/i18n.js?v=tools-20261128"></script>
+  <script src="js/finance.js"></script>
+</body>
+</html>

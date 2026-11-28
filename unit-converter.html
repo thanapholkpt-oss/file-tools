@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page.unit.title">Unit Converter - Everyday Tools</title>
+  <link rel="icon" type="image/svg+xml" href="assets/everyday-tools.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+      <a href="index.html" class="flex items-center gap-3 font-bold text-slate-900">
+        <img src="assets/everyday-tools.svg" alt="" aria-hidden="true" class="h-10 w-10">
+        Everyday <span class="text-blue-600">Tools</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <span data-i18n="common.privacy" class="hidden rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700 sm:inline">ประมวลผลในเครื่อง · ไฟล์ไม่ถูกอัปโหลด</span>
+        <label class="sr-only" for="languageSelect" data-i18n="common.chooseLanguage">เลือกภาษา</label>
+        <select id="languageSelect" data-i18n-aria-label="common.chooseLanguage" class="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-semibold text-slate-700">
+          <option value="th">ไทย</option>
+          <option value="en">English</option>
+        </select>
+        <label class="sr-only" for="themeSelect" data-i18n="common.chooseTheme">เลือกธีม</label>
+        <select id="themeSelect" data-i18n-aria-label="common.chooseTheme" class="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-semibold text-slate-700">
+          <option value="system" data-i18n="theme.system">ตามระบบ</option>
+          <option value="light" data-i18n="theme.light">สว่าง</option>
+          <option value="dark" data-i18n="theme.dark">มืด</option>
+        </select>
+      </div>
+    </div>
+    <nav data-i18n-aria-label="nav.aria" aria-label="เมนูหมวดหมู่เครื่องมือ" class="mx-auto max-w-6xl overflow-x-auto px-5">
+      <div class="flex min-w-max border-t border-slate-100">
+        <a href="index.html" data-i18n="nav.home" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-blue-700">หน้าแรก</a>
+        <a href="files.html" data-i18n="nav.files" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-blue-700">แปลงไฟล์</a>
+        <a href="calculators.html" aria-current="page" data-i18n="nav.calculators" class="border-b-2 border-amber-600 px-4 py-3 text-sm font-bold text-amber-700">คำนวณ</a>
+        <a href="health.html" data-i18n="nav.health" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-emerald-700">สุขภาพ</a>
+        <a href="finance.html" data-i18n="nav.finance" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-violet-700">การเงิน</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto flex-1 max-w-5xl px-5 py-10">
+    <a href="calculators.html" data-i18n="nav.calculators" class="mb-6 inline-block font-semibold text-amber-700 hover:underline">คำนวณ</a>
+    <div class="mb-8 text-center">
+      <h1 data-i18n="unit.title" class="text-3xl font-bold text-slate-900 md:text-4xl">แปลงหน่วย</h1>
+      <p data-i18n="unit.description" class="mt-3 text-slate-500">แปลงหน่วยความยาว น้ำหนัก และอุณหภูมิ</p>
+    </div>
+    <section class="mx-auto h-fit max-w-2xl rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
+      <form id="unitConverter" class="space-y-4">
+        <div>
+          <label for="unitCategory" data-i18n="unit.category" class="mb-1 block text-sm font-semibold text-slate-700">ประเภทหน่วย</label>
+          <select id="unitCategory" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3">
+            <option value="length" data-i18n="unit.length">ความยาว</option>
+            <option value="mass" data-i18n="unit.mass">น้ำหนัก</option>
+            <option value="temperature" data-i18n="unit.temperature">อุณหภูมิ</option>
+          </select>
+        </div>
+        <div>
+          <label for="unitAmount" data-i18n="unit.amount" class="mb-1 block text-sm font-semibold text-slate-700">จำนวน</label>
+          <input id="unitAmount" type="number" step="any" inputmode="decimal" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-amber-500 focus:outline-none">
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="unitFrom" data-i18n="unit.from" class="mb-1 block text-sm font-semibold text-slate-700">จาก</label>
+            <select id="unitFrom" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3"></select>
+          </div>
+          <div>
+            <label for="unitTo" data-i18n="unit.to" class="mb-1 block text-sm font-semibold text-slate-700">เป็น</label>
+            <select id="unitTo" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3"></select>
+          </div>
+        </div>
+        <button type="submit" data-i18n="unit.submit" class="w-full rounded-xl bg-amber-600 px-4 py-3 font-bold text-white transition hover:bg-amber-700">แปลงหน่วย</button>
+        <p id="unitResult" role="status" aria-live="polite" class="min-h-6 text-sm font-semibold text-slate-700"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/everyday-tools.svg" alt="" aria-hidden="true" class="h-10 w-10">
+        <div>
+          <p class="font-bold text-slate-900">Everyday <span class="text-blue-600">Tools</span></p>
+          <p data-i18n="footer.description" class="text-sm text-slate-500">เครื่องมือใช้ง่ายสำหรับทุกวัน</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <p data-i18n="footer.privacy" class="text-sm text-slate-500">ประมวลผลบนอุปกรณ์ของคุณ ไฟล์จะไม่ถูกอัปโหลด</p>
+        <nav data-i18n-aria-label="footer.nav.aria" aria-label="ลิงก์หมวดหมู่เครื่องมือ" class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-slate-600">
+          <a href="index.html" data-i18n="nav.home" class="hover:text-blue-700">หน้าแรก</a>
+          <a href="files.html" data-i18n="nav.files" class="hover:text-blue-700">แปลงไฟล์</a>
+          <a href="calculators.html" data-i18n="nav.calculators" class="hover:text-amber-700">คำนวณ</a>
+          <a href="health.html" data-i18n="nav.health" class="hover:text-emerald-700">สุขภาพ</a>
+          <a href="finance.html" data-i18n="nav.finance" class="hover:text-violet-700">การเงิน</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="js/i18n.js?v=tools-20261128"></script>
+  <script src="js/calculators.js"></script>
+</body>
+</html>

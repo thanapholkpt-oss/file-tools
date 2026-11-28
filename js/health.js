@@ -20,45 +20,50 @@ function formatHealthNumber(value, maximumFractionDigits = 2) {
   return new Intl.NumberFormat(resultLocale, { maximumFractionDigits }).format(value);
 }
 
-bmiForm.addEventListener('input', () => showHealthMessage(bmiResult, ''));
-waterForm.addEventListener('input', () => showHealthMessage(waterResult, ''));
+if (bmiForm && bmiResult) {
+  bmiForm.addEventListener('input', () => showHealthMessage(bmiResult, ''));
 
-bmiForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const heightCm = readPositiveNumber('heightCm');
-  const weightKg = readPositiveNumber('bmiWeight');
-  if (!heightCm || !weightKg) {
-    showHealthMessage(bmiResult, t('health.bmi.error'), true);
-    return;
-  }
+  bmiForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const heightCm = readPositiveNumber('heightCm');
+    const weightKg = readPositiveNumber('bmiWeight');
+    if (!heightCm || !weightKg) {
+      showHealthMessage(bmiResult, t('health.bmi.error'), true);
+      return;
+    }
 
-  const heightMeters = heightCm / 100;
-  const bmi = weightKg / (heightMeters * heightMeters);
-  const category = bmi < 18.5
-    ? 'health.bmi.underweight'
-    : bmi < 25
-      ? 'health.bmi.normal'
-      : bmi < 30
-        ? 'health.bmi.overweight'
-        : 'health.bmi.obesity';
-  showHealthMessage(bmiResult, t('health.bmi.result', {
-    value: formatHealthNumber(bmi),
-    category: t(category)
-  }));
-});
+    const heightMeters = heightCm / 100;
+    const bmi = weightKg / (heightMeters * heightMeters);
+    const category = bmi < 18.5
+      ? 'health.bmi.underweight'
+      : bmi < 25
+        ? 'health.bmi.normal'
+        : bmi < 30
+          ? 'health.bmi.overweight'
+          : 'health.bmi.obesity';
+    showHealthMessage(bmiResult, t('health.bmi.result', {
+      value: formatHealthNumber(bmi),
+      category: t(category)
+    }));
+  });
+}
 
-waterForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const weightKg = readPositiveNumber('waterWeight');
-  if (!weightKg) {
-    showHealthMessage(waterResult, t('health.water.error'), true);
-    return;
-  }
+if (waterForm && waterResult) {
+  waterForm.addEventListener('input', () => showHealthMessage(waterResult, ''));
 
-  const minimumLiters = weightKg * 0.03;
-  const maximumLiters = weightKg * 0.035;
-  showHealthMessage(waterResult, t('health.water.result', {
-    min: formatHealthNumber(minimumLiters),
-    max: formatHealthNumber(maximumLiters)
-  }));
-});
+  waterForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const weightKg = readPositiveNumber('waterWeight');
+    if (!weightKg) {
+      showHealthMessage(waterResult, t('health.water.error'), true);
+      return;
+    }
+
+    const minimumLiters = weightKg * 0.03;
+    const maximumLiters = weightKg * 0.035;
+    showHealthMessage(waterResult, t('health.water.result', {
+      min: formatHealthNumber(minimumLiters),
+      max: formatHealthNumber(maximumLiters)
+    }));
+  });
+}
