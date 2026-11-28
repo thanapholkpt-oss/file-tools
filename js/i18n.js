@@ -663,3 +663,12 @@ systemTheme.addEventListener('change', () => {
   if (theme === 'system') applyTheme();
 });
 applyTheme();
+
+const siteHeader = document.querySelector('body > header');
+if (siteHeader) {
+  const updateHeader = () => {
+    siteHeader.classList.toggle('is-compact', window.scrollY > 24);
+  };
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}

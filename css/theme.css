@@ -149,3 +149,55 @@ html[data-theme="dark"] select,
 html[data-theme="dark"] option {
   color: #e2e8f0;
 }
+
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: box-shadow 180ms ease;
+}
+
+body > header > div:first-child,
+body > header > div:first-child > a > img,
+body > header > div:first-child select,
+body > header nav a {
+  transition: padding 180ms ease, width 180ms ease, height 180ms ease;
+}
+
+body > header.is-compact {
+  box-shadow: 0 2px 8px rgb(15 23 42 / 0.12);
+}
+
+body > header.is-compact > div:first-child {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+body > header.is-compact > div:first-child > a > img {
+  width: 2rem;
+  height: 2rem;
+}
+
+body > header.is-compact > div:first-child label {
+  display: none;
+}
+
+body > header.is-compact > div:first-child select {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+body > header.is-compact nav a {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > header,
+  body > header > div:first-child,
+  body > header > div:first-child > a > img,
+  body > header > div:first-child select,
+  body > header nav a {
+    transition: none;
+  }
+}
