@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/theme.css">
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800">
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
   <header class="border-b border-slate-200 bg-white">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
       <a href="index.html" class="flex items-center gap-3 font-bold text-slate-900">
@@ -41,7 +41,7 @@
     </nav>
   </header>
 
-  <main class="mx-auto max-w-5xl px-5 py-10">
+  <main class="mx-auto flex-1 max-w-5xl px-5 py-10">
     <div class="mb-8 text-center">
       <h1 data-i18n="finance.page.heading" class="text-3xl font-bold text-slate-900 md:text-4xl">เครื่องมือคำนวณการเงิน</h1>
       <p data-i18n="finance.page.description" class="mt-3 text-slate-500">ประเมินเงินออมและค่างวดสินเชื่อเบื้องต้น ผลลัพธ์เป็นเพียงค่าประมาณ</p>
@@ -110,6 +110,27 @@
       </section>
     </div>
   </main>
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/everyday-tools.svg" alt="" aria-hidden="true" class="h-10 w-10">
+        <div>
+          <p class="font-bold text-slate-900">Everyday <span class="text-blue-600">Tools</span></p>
+          <p data-i18n="footer.description" class="text-sm text-slate-500">เครื่องมือใช้ง่ายสำหรับทุกวัน</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <p data-i18n="footer.privacy" class="text-sm text-slate-500">ประมวลผลบนอุปกรณ์ของคุณ ไฟล์จะไม่ถูกอัปโหลด</p>
+        <nav data-i18n-aria-label="footer.nav.aria" aria-label="ลิงก์หมวดหมู่เครื่องมือ" class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-slate-600">
+          <a href="index.html" data-i18n="nav.home" class="hover:text-blue-700">หน้าแรก</a>
+          <a href="files.html" data-i18n="nav.files" class="hover:text-blue-700">แปลงไฟล์</a>
+          <a href="calculators.html" data-i18n="nav.calculators" class="hover:text-amber-700">คำนวณ</a>
+          <a href="health.html" data-i18n="nav.health" class="hover:text-emerald-700">สุขภาพ</a>
+          <a href="finance.html" data-i18n="nav.finance" class="hover:text-violet-700">การเงิน</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
   <script src="js/i18n.js"></script>
   <script src="js/finance.js"></script>
 </body>
