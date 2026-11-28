@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page.pdf.title">แปลง PDF - File Tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+      <a href="index.html" class="flex items-center gap-3 font-bold text-slate-900">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-blue-600 text-white" aria-hidden="true">F</span>
+        File<span class="text-blue-600">Tools</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <span data-i18n="common.privacy" class="hidden rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700 sm:inline">ประมวลผลในเครื่อง · ไฟล์ไม่ถูกอัปโหลด</span>
+        <label class="sr-only" for="languageSelect" data-i18n="common.chooseLanguage">เลือกภาษา</label>
+        <select id="languageSelect" data-i18n-aria-label="common.chooseLanguage" class="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-semibold text-slate-700">
+          <option value="th">ไทย</option>
+          <option value="en">English</option>
+        </select>
+        <label class="sr-only" for="themeSelect" data-i18n="common.chooseTheme">เลือกธีม</label>
+        <select id="themeSelect" data-i18n-aria-label="common.chooseTheme" class="rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-semibold text-slate-700">
+          <option value="system" data-i18n="theme.system">ตามระบบ</option>
+          <option value="light" data-i18n="theme.light">สว่าง</option>
+          <option value="dark" data-i18n="theme.dark">มืด</option>
+        </select>
+      </div>
+    </div>
+    <nav data-i18n-aria-label="nav.aria" aria-label="แท็บเครื่องมือแปลงไฟล์" class="mx-auto max-w-6xl overflow-x-auto px-5">
+      <div class="flex min-w-max border-t border-slate-100">
+        <a href="index.html" data-i18n="nav.home" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-blue-700">หน้าแรก</a>
+        <a href="pdf.html" aria-current="page" data-i18n="nav.pdf" class="border-b-2 border-blue-600 px-4 py-3 text-sm font-bold text-blue-700">แปลง PDF</a>
+        <a href="image.html" data-i18n="nav.image" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-violet-700">แปลงภาพ</a>
+        <a href="video.html" data-i18n="nav.video" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 hover:text-rose-700">แปลงวิดีโอ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 py-10">
+    <div class="mb-8 text-center">
+      <h1 data-i18n="pdf.title" class="text-3xl font-bold text-slate-900 md:text-4xl">แปลง PDF เป็นไฟล์รูปภาพหรือข้อความ</h1>
+      <p data-i18n="pdf.subtitle" class="mt-3 text-slate-500">เลือกไฟล์ PDF แล้วเลือกประเภทไฟล์ที่ต้องการ</p>
+    </div>
+    <section class="grid gap-6 lg:grid-cols-[1.3fr_.7fr]">
+      <div>
+        <label id="dropZone" for="pdfFile" class="flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white px-6 text-center transition hover:border-blue-500 hover:bg-blue-50/40">
+          <span class="grid h-16 w-16 place-items-center rounded-full bg-blue-50 text-blue-600" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>
+            </svg>
+          </span>
+          <span data-i18n="pdf.upload.drag" class="mt-5 text-lg font-bold text-slate-900">ลากไฟล์ PDF มาวางที่นี่</span>
+          <span data-i18n="pdf.upload.choose" class="mt-2 text-sm text-slate-500">หรือคลิกเพื่อเลือกไฟล์ · สูงสุด 50 MB</span>
+          <input id="pdfFile" type="file" accept="application/pdf,.pdf" class="hidden">
+        </label>
+
+        <section class="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 data-i18n="pdf.help.title" class="font-bold text-slate-900">วิธีแปลงไฟล์ PDF</h2>
+          <ol class="mt-3 list-inside list-decimal space-y-2 text-sm leading-6 text-slate-600">
+            <li data-i18n="pdf.help.step1">เลือกไฟล์ PDF หรือลากไฟล์มาวางในกรอบด้านบน รองรับไฟล์ขนาดไม่เกิน 50 MB</li>
+            <li data-i18n="pdf.help.step2">เลือกรูปแบบผลลัพธ์ที่ต้องการ: PNG หรือ JPG สำหรับรูปภาพ หรือ TXT และ DOC สำหรับข้อความ</li>
+            <li data-i18n="pdf.help.step3">กดปุ่มแปลงไฟล์ แล้วดาวน์โหลดผลลัพธ์เมื่อการประมวลผลเสร็จสิ้น</li>
+          </ol>
+          <div class="mt-4 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-600">
+            <h3 data-i18n="pdf.help.noteTitle" class="font-semibold text-slate-800">ข้อควรรู้ก่อนใช้งาน</h3>
+            <p data-i18n="pdf.help.noteImages" class="mt-1">การแปลงรูปภาพจะรวมทุกหน้าไว้ในไฟล์ ZIP ส่วน TXT และ DOC จะดึงเฉพาะข้อความที่เลือกคัดลอกได้ใน PDF จึงไม่รองรับการอ่านข้อความจากเอกสารที่เป็นภาพสแกน และอาจไม่คงรูปแบบเดิมของเอกสาร</p>
+            <p data-i18n="pdf.help.notePrivacy" class="mt-2">ไฟล์ PDF ถูกประมวลผลภายในเบราว์เซอร์ของคุณและไม่ถูกอัปโหลดมายังเซิร์ฟเวอร์ของเว็บไซต์ หากเป็นเอกสารสำคัญ โปรดตรวจสอบผลลัพธ์ก่อนนำไปใช้งาน</p>
+          </div>
+        </section>
+
+        <div id="fileInfo" class="mt-4 hidden items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-red-50 font-bold text-red-600">PDF</span>
+            <div class="min-w-0">
+              <p id="fileName" class="truncate font-semibold text-slate-900"></p>
+              <p id="fileMeta" class="text-sm text-slate-500"></p>
+            </div>
+          </div>
+          <button id="removeFile" type="button" class="ml-3 rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" data-i18n-aria-label="pdf.remove" aria-label="ลบไฟล์">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="preview" class="mt-4 hidden">
+          <h2 data-i18n="pdf.preview" class="mb-3 font-bold text-slate-900">ตัวอย่างหน้าแรก</h2>
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-4">
+            <canvas id="previewCanvas" class="mx-auto max-h-80 max-w-full rounded shadow"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <aside class="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 data-i18n="pdf.output.title" class="font-bold text-slate-900">เลือกประเภทไฟล์ที่ต้องการ</h2>
+        <fieldset class="mt-4 space-y-2">
+          <label class="format-option flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 ring-blue-600">
+            <input type="radio" name="format" value="png" checked class="h-4 w-4 accent-blue-600">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 font-bold text-blue-700">PNG</span>
+            <span><b data-i18n="pdf.format.png" class="block text-sm">ภาพ PNG</b><small data-i18n="pdf.format.png.detail" class="text-slate-500">คมชัด และรองรับความโปร่งใส</small></span>
+          </label>
+          <label class="format-option flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 ring-blue-600">
+            <input type="radio" name="format" value="jpeg" class="h-4 w-4 accent-blue-600">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-amber-50 font-bold text-amber-700">JPG</span>
+            <span><b data-i18n="pdf.format.jpeg" class="block text-sm">ภาพ JPG</b><small data-i18n="pdf.format.jpeg.detail" class="text-slate-500">ขนาดไฟล์เล็กกว่า ใช้งานทั่วไป</small></span>
+          </label>
+          <label class="format-option flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 ring-blue-600">
+            <input type="radio" name="format" value="txt" class="h-4 w-4 accent-blue-600">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 font-bold text-emerald-700">TXT</span>
+            <span><b data-i18n="pdf.format.txt" class="block text-sm">ข้อความ TXT</b><small data-i18n="pdf.format.txt.detail" class="text-slate-500">ดึงข้อความทั้งหมดจาก PDF</small></span>
+          </label>
+          <label class="format-option flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 ring-blue-600">
+            <input type="radio" name="format" value="doc" class="h-4 w-4 accent-blue-600">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-violet-50 font-bold text-violet-700">DOC</span>
+            <span><b data-i18n="pdf.format.doc" class="block text-sm">เอกสาร Word</b><small data-i18n="pdf.format.doc.detail" class="text-slate-500">ข้อความรูปแบบไฟล์ .doc</small></span>
+          </label>
+        </fieldset>
+        <button id="convertBtn" type="button" disabled data-i18n="pdf.button.choose" class="mt-5 w-full rounded-xl bg-blue-600 px-4 py-3 font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none">เลือกไฟล์ PDF ก่อน</button>
+        <div id="progressWrap" class="mt-4 hidden">
+          <div class="mb-2 flex justify-between text-sm">
+            <span id="progressLabel" class="font-semibold text-slate-700">กำลังแปลง...</span>
+            <span id="progressText" class="text-slate-500">0%</span>
+          </div>
+          <div class="h-2 overflow-hidden rounded-full bg-slate-100"><div id="progressBar" class="h-full w-0 rounded-full bg-blue-600 transition-all"></div></div>
+        </div>
+        <a id="downloadLink" download data-i18n="pdf.download" class="mt-4 hidden w-full rounded-xl border border-emerald-600 px-4 py-3 text-center font-bold text-emerald-700 hover:bg-emerald-50">ดาวน์โหลดไฟล์</a>
+      </aside>
+    </section>
+  </main>
+  <script src="js/i18n.js"></script>
+  <script src="js/pdf-converter.js"></script>
+</body>
+</html>
