@@ -6,11 +6,22 @@ const imageFormat = document.getElementById('imageFormat');
 const convertImageButton = document.getElementById('convertImage');
 const imageStatus = document.getElementById('imageStatus');
 const imageDownload = document.getElementById('imageDownload');
+const openCameraButton = document.getElementById('openCamera');
+const cameraPanel = document.getElementById('cameraPanel');
+const cameraVideo = document.getElementById('cameraVideo');
+const cameraCaptureCanvas = document.getElementById('cameraCaptureCanvas');
+const capturePhotoButton = document.getElementById('capturePhoto');
+const switchCameraButton = document.getElementById('switchCamera');
+const finishScanButton = document.getElementById('finishScan');
+const cameraStatus = document.getElementById('cameraStatus');
 let selectedImageFile = null;
 let imageSource = null;
 let selectedImageFiles = [];
 let imageSources = [];
 let imageDownloadUrl = null;
+let cameraStream = null;
+let cameraFacingMode = 'environment';
+let scannedFiles = [];
 
 function formatSize(bytes) {
   return bytes < 1024 * 1024
@@ -52,8 +63,7 @@ async function decodeImage(file) {
   return bitmap;
 }
 
-imageInput.addEventListener('change', async event => {
-  const file = event.target.files[0];
+async function processImageFiles(files) {
   clearImageDownload();
   imagePreviewWrap.classList.add('hidden');
   if (imageSource && typeof imageSource.close === 'function') imageSource.close();
@@ -66,7 +76,6 @@ imageInput.addEventListener('change', async event => {
   selectedImageFile = null;
   convertImageButton.disabled = true;
 
-  const files = Array.from(event.target.files);
   if (!files.length) return;
   for (const selectedFile of files) {
     if (selectedFile.size > 50 * 1024 * 1024) {
@@ -101,6 +110,80 @@ imageInput.addEventListener('change', async event => {
     console.error(error);
     imageStatus.textContent = error.message || t('image.error.decode');
   }
+}
+
+imageInput.addEventListener('change', event => {
+  scannedFiles = [];
+  processImageFiles(Array.from(event.target.files));
+});
+
+async function startCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    cameraStatus.textContent = t('image.camera.unsupported');
+    return;
+  }
+  cameraStatus.textContent = t('image.camera.starting');
+  capturePhotoButton.disabled = true;
+  try {
+    if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: cameraFacingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    });
+    cameraVideo.srcObject = cameraStream;
+    await cameraVideo.play();
+    cameraStatus.textContent = t('image.camera.ready');
+    capturePhotoButton.disabled = false;
+  } catch (error) {
+    console.error(error);
+    cameraStatus.textContent = t('image.camera.error');
+    capturePhotoButton.disabled = true;
+  }
+}
+
+function stopCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+  cameraVideo.srcObject = null;
+}
+
+openCameraButton.addEventListener('click', () => {
+  scannedFiles = [];
+  cameraPanel.classList.remove('hidden');
+  openCameraButton.classList.add('hidden');
+  startCamera();
+});
+
+capturePhotoButton.addEventListener('click', () => {
+  if (!cameraStream || cameraVideo.readyState < 2) return;
+  cameraCaptureCanvas.width = cameraVideo.videoWidth;
+  cameraCaptureCanvas.height = cameraVideo.videoHeight;
+  const context = cameraCaptureCanvas.getContext('2d');
+  context.drawImage(cameraVideo, 0, 0, cameraCaptureCanvas.width, cameraCaptureCanvas.height);
+  cameraCaptureCanvas.toBlob(blob => {
+    if (!blob) return;
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    scannedFiles.push(new File([blob], `scan-${timestamp}-${String(scannedFiles.length + 1).padStart(2, '0')}.jpg`, { type: 'image/jpeg' }));
+    cameraStatus.textContent = t('image.camera.captured', { count: scannedFiles.length });
+  }, 'image/jpeg', 0.92);
+});
+
+switchCameraButton.addEventListener('click', () => {
+  cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+  startCamera();
+});
+
+finishScanButton.addEventListener('click', () => {
+  stopCamera();
+  cameraPanel.classList.add('hidden');
+  openCameraButton.classList.remove('hidden');
+  if (!scannedFiles.length) {
+    cameraStatus.textContent = '';
+    return;
+  }
+  processImageFiles(scannedFiles);
 });
 
 imageFormat.addEventListener('change', clearImageDownload);

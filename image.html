@@ -17,7 +17,7 @@
   <main class="mx-auto flex-1 max-w-5xl px-5 py-10">
     <div class="my-4 text-center">
       <h1 data-i18n="image.title" class="text-3xl font-bold text-slate-900">แปลงไฟล์ภาพ</h1>
-      <p data-i18n="image.subtitle" class="mt-2 text-slate-500">แปลง JPG, PNG, TIFF หรือ PDF เป็นรูปแบบที่ต้องการ</p>
+      <p data-i18n="image.subtitle" class="mt-2 text-slate-500">สแกนด้วยกล้องหรือแปลง JPG, PNG, TIFF และ PDF</p>
     </div>
     <section class="grid gap-6 md:grid-cols-[1.2fr_.8fr]">
       <div>
@@ -27,9 +27,20 @@
           <span data-i18n="image.upload.limit" class="mt-2 text-sm text-slate-500">JPG, PNG หรือ TIFF · สูงสุด 50 MB ต่อไฟล์</span>
           <input id="imageFile" type="file" accept="image/jpeg,image/png,image/tiff,.jpg,.jpeg,.png,.tif,.tiff" multiple class="hidden">
         </label>
+        <button id="openCamera" type="button" data-i18n="image.camera.open" class="mt-3 w-full rounded-xl border border-violet-300 bg-violet-50 px-4 py-3 font-bold text-violet-700 hover:bg-violet-100">สแกนเอกสารด้วยกล้อง</button>
+        <div id="cameraPanel" class="mt-3 hidden rounded-2xl border border-violet-200 bg-white p-4">
+          <video id="cameraVideo" autoplay playsinline muted class="aspect-[4/3] w-full rounded-xl bg-slate-900 object-contain"></video>
+          <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <button id="capturePhoto" type="button" data-i18n="image.camera.capture" class="rounded-xl bg-violet-600 px-3 py-3 font-bold text-white hover:bg-violet-700">ถ่ายภาพ</button>
+            <button id="switchCamera" type="button" data-i18n="image.camera.switch" class="rounded-xl border border-slate-300 px-3 py-3 font-bold text-slate-700 hover:bg-slate-50">สลับกล้อง</button>
+            <button id="finishScan" type="button" data-i18n="image.camera.finish" class="col-span-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-3 font-bold text-emerald-700 hover:bg-emerald-100">เสร็จสิ้นการสแกน</button>
+          </div>
+          <p id="cameraStatus" role="status" class="mt-3 text-sm text-slate-600"></p>
+        </div>
         <section class="mt-4 rounded-2xl border border-slate-200 bg-white p-5">
           <h2 data-i18n="image.help.title" class="font-bold text-slate-900">วิธีใช้เครื่องมือแปลงภาพ</h2>
-          <p data-i18n="image.help.description" class="mt-2 text-sm leading-6 text-slate-600">เลือกภาพ JPG, PNG หรือ TIFF ขนาดไม่เกิน 50 MB ต่อไฟล์จากอุปกรณ์ของคุณ จากนั้นเลือกรูปแบบผลลัพธ์แล้วกดแปลงเพื่อดาวน์โหลด เลือก PDF เพื่อรวมภาพทุกไฟล์เป็น PDF หนึ่งหน้าต่อภาพ ภาพจะประมวลผลในเบราว์เซอร์ของคุณและไม่ถูกอัปโหลดไปยังเซิร์ฟเวอร์ สำหรับไฟล์ TIFF หลายหน้า ระบบจะแปลงเฉพาะหน้าแรก</p>
+          <p data-i18n="image.help.description" class="mt-2 text-sm leading-6 text-slate-600">เลือกภาพจากอุปกรณ์หรือสแกนเอกสารด้วยกล้อง รองรับ JPG, PNG และ TIFF ไม่เกิน 50 MB ต่อไฟล์ จากนั้นเลือกรูปแบบผลลัพธ์แล้วกดแปลงเพื่อดาวน์โหลด เลือก PDF เพื่อรวมภาพทุกหน้าเป็น PDF หนึ่งหน้าต่อภาพ ภาพจะประมวลผลในเบราว์เซอร์ของคุณและไม่ถูกอัปโหลดไปยังเซิร์ฟเวอร์ สำหรับ TIFF หลายหน้า ระบบจะแปลงเฉพาะหน้าแรก</p>
         </section>
         <div id="imagePreviewWrap" class="mt-4 hidden rounded-xl border border-slate-200 bg-white p-4">
           <p id="imageFileInfo" class="mb-3 truncate text-sm font-semibold text-slate-700"></p>
