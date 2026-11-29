@@ -13,7 +13,7 @@
   <title data-i18n="page.period.title">Menstrual Cycle Calculator - Everyday Tools</title>
   <link rel="icon" type="image/svg+xml" href="assets/everyday-tools.svg">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/theme.css?v=settings-dropdown-20261128">
+  <link rel="stylesheet" href="css/theme.css?v=calculator-results-20261129">
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
   <div id="site-header-mount"></div>
@@ -36,7 +36,23 @@
           <input id="periodCycleLength" type="number" min="21" max="45" step="1" value="28" required inputmode="numeric" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-rose-500 focus:outline-none">
         </div>
         <button type="submit" data-i18n="health.period.submit" class="w-full rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white transition hover:bg-emerald-700">คำนวณรอบเดือน</button>
-        <p id="periodResult" role="status" aria-live="polite" class="min-h-6 whitespace-pre-line text-sm font-semibold leading-7 text-slate-700"></p>
+        <div id="periodResult" role="status" aria-live="polite" class="mt-4 hidden space-y-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-950">
+          <div class="rounded-lg bg-white p-3">
+            <p data-i18n="health.period.nextLabel" class="text-sm font-semibold text-rose-800">ประจำเดือนครั้งถัดไป (โดยประมาณ)</p>
+            <p id="periodNext" class="mt-1 text-lg font-bold"></p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div class="rounded-lg bg-white p-3">
+              <p data-i18n="health.period.ovulationLabel" class="text-sm font-semibold text-rose-800">วันไข่ตกโดยประมาณ</p>
+              <p id="periodOvulation" class="mt-1 font-bold"></p>
+            </div>
+            <div class="rounded-lg bg-white p-3">
+              <p data-i18n="health.period.fertileLabel" class="text-sm font-semibold text-rose-800">ช่วงเจริญพันธุ์โดยประมาณ</p>
+              <p id="periodFertile" class="mt-1 font-bold"></p>
+            </div>
+          </div>
+        </div>
+        <p id="periodError" role="alert" class="mt-3 hidden text-sm text-red-600"></p>
       </form>
       <p data-i18n="health.period.disclaimer" class="mt-4 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-500">ผลลัพธ์เป็นการประมาณจากรอบเดือนเฉลี่ย ไม่สามารถใช้แทนการตรวจสุขภาพหรือวิธีคุมกำเนิดได้ รอบเดือนของแต่ละคนอาจผันแปรได้ หากรอบเดือนผิดปกติหรือมีอาการผิดสังเกตควรปรึกษาแพทย์</p>
     </section>
@@ -47,7 +63,7 @@
   </main>
   <div id="site-footer-mount"></div>
   <script src="js/footer.js?v=visitor-counter-20261129"></script>
-  <script src="js/i18n.js?v=period-calculator-20261129"></script>
-  <script src="js/health.js?v=period-calculator-20261129"></script>
+  <script src="js/i18n.js?v=calculator-results-20261129"></script>
+  <script src="js/health.js?v=calculator-results-20261129"></script>
 </body>
 </html>

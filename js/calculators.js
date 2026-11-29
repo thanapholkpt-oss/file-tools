@@ -1,17 +1,13 @@
 const basicForm = document.getElementById('basicCalculator');
 const basicResult = document.getElementById('basicResult');
+const basicError = document.getElementById('basicError');
 const unitForm = document.getElementById('unitConverter');
 const unitResult = document.getElementById('unitResult');
+const unitError = document.getElementById('unitError');
 const unitCategory = document.getElementById('unitCategory');
 const unitAmount = document.getElementById('unitAmount');
 const unitFrom = document.getElementById('unitFrom');
 const unitTo = document.getElementById('unitTo');
-
-function showCalculatorMessage(element, message, isError = false) {
-  element.textContent = message;
-  element.classList.toggle('text-red-600', isError);
-  element.classList.toggle('text-slate-700', !isError);
-}
 
 function formatNumber(value) {
   const locale = document.documentElement.lang === 'th' ? 'th-TH' : 'en-US';
@@ -19,8 +15,12 @@ function formatNumber(value) {
 }
 
 if (basicForm && basicResult) {
-  basicForm.addEventListener('input', () => showCalculatorMessage(basicResult, ''));
-  basicForm.addEventListener('change', () => showCalculatorMessage(basicResult, ''));
+  const clearBasicOutput = () => {
+    basicResult.classList.add('hidden');
+    basicError.classList.add('hidden');
+  };
+  basicForm.addEventListener('input', clearBasicOutput);
+  basicForm.addEventListener('change', clearBasicOutput);
 
   basicForm.addEventListener('submit', event => {
     event.preventDefault();
@@ -29,7 +29,8 @@ if (basicForm && basicResult) {
     const first = Number(firstText);
     const second = Number(secondText);
     if (!firstText || !secondText || !Number.isFinite(first) || !Number.isFinite(second)) {
-      showCalculatorMessage(basicResult, t('calc.error.number'), true);
+      basicError.textContent = t('calc.error.number');
+      basicError.classList.remove('hidden');
       return;
     }
 
@@ -40,17 +41,25 @@ if (basicForm && basicResult) {
     else if (operator === 'multiply') result = first * second;
     else if (operator === 'divide') {
       if (second === 0) {
-        showCalculatorMessage(basicResult, t('calc.error.divideZero'), true);
+        basicError.textContent = t('calc.error.divideZero');
+        basicError.classList.remove('hidden');
         return;
       }
       result = first / second;
     }
 
     if (!Number.isFinite(result)) {
-      showCalculatorMessage(basicResult, t('calc.error.number'), true);
+      basicError.textContent = t('calc.error.number');
+      basicError.classList.remove('hidden');
       return;
     }
-    showCalculatorMessage(basicResult, t('calc.basic.result', { value: formatNumber(result) }));
+    const operatorSymbol = { add: '+', subtract: '−', multiply: '×', divide: '÷' }[operator];
+    document.getElementById('basicFirstResult').textContent = formatNumber(first);
+    document.getElementById('basicOperatorResult').textContent = operatorSymbol;
+    document.getElementById('basicSecondResult').textContent = formatNumber(second);
+    document.getElementById('basicValue').textContent = formatNumber(result);
+    basicError.classList.add('hidden');
+    basicResult.classList.remove('hidden');
   });
 }
 
@@ -114,8 +123,12 @@ function fromCelsius(value, unit) {
 }
 
 if (unitForm && unitResult && unitCategory && unitAmount && unitFrom && unitTo) {
-  unitForm.addEventListener('input', () => showCalculatorMessage(unitResult, ''));
-  unitForm.addEventListener('change', () => showCalculatorMessage(unitResult, ''));
+  const clearUnitOutput = () => {
+    unitResult.classList.add('hidden');
+    unitError.classList.add('hidden');
+  };
+  unitForm.addEventListener('input', clearUnitOutput);
+  unitForm.addEventListener('change', clearUnitOutput);
   unitCategory.addEventListener('change', populateUnits);
   populateUnits();
 
@@ -124,7 +137,8 @@ if (unitForm && unitResult && unitCategory && unitAmount && unitFrom && unitTo) 
     const amountText = unitAmount.value;
     const amount = Number(amountText);
     if (!amountText || !Number.isFinite(amount)) {
-      showCalculatorMessage(unitResult, t('unit.error.number'), true);
+      unitError.textContent = t('unit.error.number');
+      unitError.classList.remove('hidden');
       return;
     }
 
@@ -135,7 +149,8 @@ if (unitForm && unitResult && unitCategory && unitAmount && unitFrom && unitTo) 
     if (unitCategory.value === 'temperature') {
       const celsius = toCelsius(amount, from.value);
       if (celsius < -273.15) {
-        showCalculatorMessage(unitResult, t('unit.error.absoluteZero'), true);
+        unitError.textContent = t('unit.error.absoluteZero');
+        unitError.classList.remove('hidden');
         return;
       }
       result = fromCelsius(celsius, to.value);
@@ -144,12 +159,16 @@ if (unitForm && unitResult && unitCategory && unitAmount && unitFrom && unitTo) 
     }
 
     if (!Number.isFinite(result)) {
-      showCalculatorMessage(unitResult, t('unit.error.number'), true);
+      unitError.textContent = t('unit.error.number');
+      unitError.classList.remove('hidden');
       return;
     }
-    showCalculatorMessage(unitResult, t('unit.result', {
-      value: formatNumber(result),
-      unit: to.symbol
-    }));
+    document.getElementById('unitConversion').textContent = `${t(from.key)} → ${t(to.key)}`;
+    document.getElementById('unitInputValue').textContent = formatNumber(amount);
+    document.getElementById('unitInputSymbol').textContent = from.symbol;
+    document.getElementById('unitOutputValue').textContent = formatNumber(result);
+    document.getElementById('unitOutputSymbol').textContent = to.symbol;
+    unitError.classList.add('hidden');
+    unitResult.classList.remove('hidden');
   });
 }

@@ -59,9 +59,9 @@ if (savingsForm && savingsResult && savingsError) {
     }
 
     const contributions = principal + monthlyDeposit * months;
-    document.getElementById('savingsBalance').textContent = t('finance.savings.balance', { amount: formatCurrency(balance) });
-    document.getElementById('savingsContributions').textContent = t('finance.savings.contributions', { amount: formatCurrency(contributions) });
-    document.getElementById('savingsInterest').textContent = t('finance.savings.interest', { amount: formatCurrency(Math.max(0, balance - contributions)) });
+    document.getElementById('savingsBalance').textContent = formatCurrency(balance);
+    document.getElementById('savingsContributions').textContent = formatCurrency(contributions);
+    document.getElementById('savingsInterest').textContent = formatCurrency(Math.max(0, balance - contributions));
     savingsError.classList.add('hidden');
     savingsResult.classList.remove('hidden');
   });
@@ -95,9 +95,9 @@ if (loanForm && loanResult && loanError) {
       return;
     }
 
-    document.getElementById('loanPayment').textContent = t('finance.loan.payment', { amount: formatCurrency(payment) });
-    document.getElementById('loanTotal').textContent = t('finance.loan.total', { amount: formatCurrency(total) });
-    document.getElementById('loanInterest').textContent = t('finance.loan.interest', { amount: formatCurrency(Math.max(0, total - principal)) });
+    document.getElementById('loanPayment').textContent = formatCurrency(payment);
+    document.getElementById('loanTotal').textContent = formatCurrency(total);
+    document.getElementById('loanInterest').textContent = formatCurrency(Math.max(0, total - principal));
     loanError.classList.add('hidden');
     loanResult.classList.remove('hidden');
   });

@@ -1,16 +1,13 @@
 const bmiForm = document.getElementById('bmiCalculator');
 const bmiResult = document.getElementById('bmiResult');
+const bmiError = document.getElementById('bmiError');
 const waterForm = document.getElementById('waterCalculator');
 const waterResult = document.getElementById('waterResult');
+const waterError = document.getElementById('waterError');
 const periodForm = document.getElementById('periodCalculator');
 const periodResult = document.getElementById('periodResult');
+const periodError = document.getElementById('periodError');
 const resultLocale = document.documentElement.lang === 'th' ? 'th-TH' : 'en-US';
-
-function showHealthMessage(element, message, isError = false) {
-  element.textContent = message;
-  element.classList.toggle('text-red-600', isError);
-  element.classList.toggle('text-slate-700', !isError);
-}
 
 function readPositiveNumber(id) {
   const field = document.getElementById(id);
@@ -23,50 +20,58 @@ function formatHealthNumber(value, maximumFractionDigits = 2) {
 }
 
 if (bmiForm && bmiResult) {
-  bmiForm.addEventListener('input', () => showHealthMessage(bmiResult, ''));
+  bmiForm.addEventListener('input', () => {
+    bmiResult.classList.add('hidden');
+    bmiError.classList.add('hidden');
+  });
 
   bmiForm.addEventListener('submit', event => {
     event.preventDefault();
     const heightCm = readPositiveNumber('heightCm');
     const weightKg = readPositiveNumber('bmiWeight');
     if (!heightCm || !weightKg) {
-      showHealthMessage(bmiResult, t('health.bmi.error'), true);
+      bmiError.textContent = t('health.bmi.error');
+      bmiError.classList.remove('hidden');
       return;
     }
 
     const heightMeters = heightCm / 100;
     const bmi = weightKg / (heightMeters * heightMeters);
-    const category = bmi < 18.5
+    const categoryKey = bmi < 18.5
       ? 'health.bmi.underweight'
       : bmi < 25
         ? 'health.bmi.normal'
         : bmi < 30
           ? 'health.bmi.overweight'
           : 'health.bmi.obesity';
-    showHealthMessage(bmiResult, t('health.bmi.result', {
-      value: formatHealthNumber(bmi),
-      category: t(category)
-    }));
+    document.getElementById('bmiValue').textContent = formatHealthNumber(bmi);
+    document.getElementById('bmiCategory').textContent = t(categoryKey);
+    bmiError.classList.add('hidden');
+    bmiResult.classList.remove('hidden');
   });
 }
 
 if (waterForm && waterResult) {
-  waterForm.addEventListener('input', () => showHealthMessage(waterResult, ''));
+  waterForm.addEventListener('input', () => {
+    waterResult.classList.add('hidden');
+    waterError.classList.add('hidden');
+  });
 
   waterForm.addEventListener('submit', event => {
     event.preventDefault();
     const weightKg = readPositiveNumber('waterWeight');
     if (!weightKg) {
-      showHealthMessage(waterResult, t('health.water.error'), true);
+      waterError.textContent = t('health.water.error');
+      waterError.classList.remove('hidden');
       return;
     }
 
     const minimumLiters = weightKg * 0.03;
     const maximumLiters = weightKg * 0.035;
-    showHealthMessage(waterResult, t('health.water.result', {
-      min: formatHealthNumber(minimumLiters),
-      max: formatHealthNumber(maximumLiters)
-    }));
+    document.getElementById('waterMinimum').textContent = formatHealthNumber(minimumLiters);
+    document.getElementById('waterMaximum').textContent = formatHealthNumber(maximumLiters);
+    waterError.classList.add('hidden');
+    waterResult.classList.remove('hidden');
   });
 }
 
@@ -78,21 +83,26 @@ if (periodForm && periodResult) {
     periodLastDate.max = localToday;
   }
 
-  periodForm.addEventListener('input', () => showHealthMessage(periodResult, ''));
+  periodForm.addEventListener('input', () => {
+    periodResult.classList.add('hidden');
+    periodError.classList.add('hidden');
+  });
 
   periodForm.addEventListener('submit', event => {
     event.preventDefault();
     const lastPeriodValue = document.getElementById('periodLastDate').value;
     const cycleLength = Number(document.getElementById('periodCycleLength').value);
     if (!lastPeriodValue || !Number.isInteger(cycleLength) || cycleLength < 21 || cycleLength > 45) {
-      showHealthMessage(periodResult, t('health.period.error'), true);
+      periodError.textContent = t('health.period.error');
+      periodError.classList.remove('hidden');
       return;
     }
 
     const [year, month, day] = lastPeriodValue.split('-').map(Number);
     const lastPeriod = new Date(year, month - 1, day);
     if (Number.isNaN(lastPeriod.getTime()) || lastPeriod > new Date()) {
-      showHealthMessage(periodResult, t('health.period.error'), true);
+      periodError.textContent = t('health.period.error');
+      periodError.classList.remove('hidden');
       return;
     }
 
@@ -112,11 +122,10 @@ if (periodForm && periodResult) {
     const fertileStart = addDays(ovulation, -5);
     const fertileEnd = addDays(ovulation, 1);
 
-    showHealthMessage(periodResult, t('health.period.result', {
-      next: formatDate(nextPeriod),
-      ovulation: formatDate(ovulation),
-      fertileStart: formatDate(fertileStart),
-      fertileEnd: formatDate(fertileEnd)
-    }));
+    document.getElementById('periodNext').textContent = formatDate(nextPeriod);
+    document.getElementById('periodOvulation').textContent = formatDate(ovulation);
+    document.getElementById('periodFertile').textContent = `${formatDate(fertileStart)} – ${formatDate(fertileEnd)}`;
+    periodError.classList.add('hidden');
+    periodResult.classList.remove('hidden');
   });
 }

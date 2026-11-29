@@ -13,7 +13,7 @@
   <title data-i18n="page.loan.title">Loan Payment Calculator - Everyday Tools</title>
   <link rel="icon" type="image/svg+xml" href="assets/everyday-tools.svg">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/theme.css?v=settings-dropdown-20261128">
+  <link rel="stylesheet" href="css/theme.css?v=calculator-results-20261129">
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
   <div id="site-header-mount"></div>
@@ -43,10 +43,21 @@
         </div>
         <button type="submit" data-i18n="finance.loan.submit" class="w-full rounded-xl bg-violet-600 px-4 py-3 font-bold text-white transition hover:bg-violet-700">คำนวณค่างวด</button>
       </form>
-      <div id="loanResult" aria-live="polite" class="mt-4 hidden space-y-2 rounded-xl bg-violet-50 p-4 text-sm font-semibold text-violet-900">
-        <p id="loanPayment"></p>
-        <p id="loanTotal"></p>
-        <p id="loanInterest"></p>
+      <div id="loanResult" role="status" aria-live="polite" class="mt-4 hidden space-y-3 rounded-xl border border-violet-200 bg-violet-50 p-4 text-violet-950">
+        <div class="rounded-lg bg-white p-4">
+          <p data-i18n="finance.loan.payment" class="text-sm font-semibold text-violet-800">ค่างวดต่อเดือนโดยประมาณ</p>
+          <p id="loanPayment" class="mt-1 text-2xl font-bold tabular-nums"></p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-lg bg-white p-3">
+            <p data-i18n="finance.loan.total" class="text-xs font-medium text-slate-600">ยอดชำระรวมโดยประมาณ</p>
+            <p id="loanTotal" class="mt-1 font-bold tabular-nums text-slate-900"></p>
+          </div>
+          <div class="rounded-lg bg-white p-3">
+            <p data-i18n="finance.loan.interest" class="text-xs font-medium text-slate-600">ดอกเบี้ยรวมโดยประมาณ</p>
+            <p id="loanInterest" class="mt-1 font-bold tabular-nums text-violet-800"></p>
+          </div>
+        </div>
       </div>
       <p id="loanError" role="alert" class="mt-3 hidden text-sm text-red-600"></p>
       <p data-i18n="finance.disclaimer" class="mt-4 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-500">ผลลัพธ์เป็นการประมาณเพื่อให้ข้อมูลทั่วไป ไม่ใช่คำแนะนำทางการเงิน และอาจไม่รวมค่าธรรมเนียม ภาษี เงื่อนไขสินเชื่อ หรือการเปลี่ยนแปลงอัตราดอกเบี้ย</p>
@@ -58,7 +69,7 @@
   </main>
   <div id="site-footer-mount"></div>
   <script src="js/footer.js?v=visitor-counter-20261129"></script>
-  <script src="js/i18n.js?v=settings-dropdown-20261128"></script>
-  <script src="js/finance.js"></script>
+  <script src="js/i18n.js?v=calculator-results-20261129"></script>
+  <script src="js/finance.js?v=calculator-results-20261129"></script>
 </body>
 </html>
