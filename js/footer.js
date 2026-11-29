@@ -15,6 +15,10 @@ footerMount.outerHTML = `
       </div>
       <div class="flex flex-col gap-3 md:items-end">
         <p data-i18n="footer.privacy" class="text-sm text-slate-500">ข้อมูลที่คุณกรอกและไฟล์ประมวลผลบนอุปกรณ์ของคุณ ไม่อัปโหลดหรือจัดเก็บบนเซิร์ฟเวอร์ของเรา ช่วยให้ข้อมูลเป็นส่วนตัว</p>
+        <p id="visitor-count" class="flex items-center gap-2 text-sm font-semibold text-slate-600" aria-live="polite">
+          <span id="visitor-label">ผู้เข้าชม</span>
+          <span id="visitor-value" class="rounded-full bg-blue-50 px-3 py-1 tabular-nums text-blue-700">0</span>
+        </p>
         <nav data-i18n-aria-label="footer.nav.aria" aria-label="ลิงก์เว็บไซต์" class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-slate-600">
           <a href="index.html" data-i18n="nav.home" class="hover:text-blue-700">หน้าแรก</a>
           <a href="files.html" data-i18n="nav.files" class="hover:text-blue-700">แปลงไฟล์</a>
@@ -28,3 +32,40 @@ footerMount.outerHTML = `
     </div>
   </footer>
 `;
+
+(() => {
+  const countElement = document.getElementById('visitor-value');
+  const labelElement = document.getElementById('visitor-label');
+  if (!countElement || !labelElement) return;
+
+  const language = new URLSearchParams(window.location.search).get('lang') === 'th' ? 'th' : 'en';
+  labelElement.textContent = language === 'th' ? 'ผู้เข้าชม' : 'Visitors';
+
+  const storageKey = 'everyday-tools:visitor-count';
+  const sessionKey = 'everyday-tools:visitor-counted';
+  let counted = false;
+
+  try {
+    counted = sessionStorage.getItem(sessionKey) === 'true';
+  } catch (_) {
+    counted = false;
+  }
+
+  let total = 0;
+  try {
+    const savedCount = Number.parseInt(localStorage.getItem(storageKey) || '0', 10);
+    total = Number.isFinite(savedCount) && savedCount >= 0 ? savedCount : 0;
+
+    if (!counted) {
+      total += 1;
+      localStorage.setItem(storageKey, String(total));
+      try {
+        sessionStorage.setItem(sessionKey, 'true');
+      } catch (_) {}
+    }
+  } catch (_) {
+    total = 0;
+  }
+
+  countElement.textContent = total.toLocaleString(language === 'th' ? 'th-TH' : 'en-US');
+})();
