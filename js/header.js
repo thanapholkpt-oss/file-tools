@@ -49,6 +49,8 @@ headerMount.outerHTML = `
         <a href="calculators.html" data-i18n="nav.calculators" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 transition hover:text-amber-700">คำนวณ</a>
         <a href="health.html" data-i18n="nav.health" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 transition hover:text-emerald-700">สุขภาพ</a>
         <a href="finance.html" data-i18n="nav.finance" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 transition hover:text-violet-700">การเงิน</a>
+        <a href="text-tools.html" data-i18n="nav.text" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 transition hover:text-cyan-700">ข้อความ</a>
+        <a href="password-generator.html" data-i18n="nav.security" class="border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-500 transition hover:text-rose-700">ความปลอดภัย</a>
       </div>
     </nav>
   </header>
@@ -88,6 +90,7 @@ const activePageByRoute = {
   'files.html': 'files.html',
   'pdf.html': 'files.html',
   'image.html': 'files.html',
+  'image-compressor.html': 'files.html',
   'video.html': 'files.html',
   'calculators.html': 'calculators.html',
   'basic-calculator.html': 'calculators.html',
@@ -97,7 +100,9 @@ const activePageByRoute = {
   'fluid-estimator.html': 'health.html',
   'finance.html': 'finance.html',
   'savings-calculator.html': 'finance.html',
-  'loan-calculator.html': 'finance.html'
+  'loan-calculator.html': 'finance.html',
+  'text-tools.html': 'text-tools.html',
+  'password-generator.html': 'password-generator.html'
 };
 const activeHref = activePageByRoute[currentPage];
 
@@ -108,7 +113,9 @@ if (activeHref) {
     'files.html': 'border-blue-600 text-blue-700',
     'calculators.html': 'border-amber-600 text-amber-700',
     'health.html': 'border-emerald-600 text-emerald-700',
-    'finance.html': 'border-violet-600 text-violet-700'
+    'finance.html': 'border-violet-600 text-violet-700',
+    'text-tools.html': 'border-cyan-700 text-cyan-800',
+    'password-generator.html': 'border-rose-600 text-rose-700'
   };
   if (activeLink) {
     activeLink.setAttribute('aria-current', 'page');

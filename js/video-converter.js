@@ -2,6 +2,7 @@ const videoInput = document.getElementById('videoFile');
 const videoPreview = document.getElementById('videoPreview');
 const videoPreviewWrap = document.getElementById('videoPreviewWrap');
 const videoFileInfo = document.getElementById('videoFileInfo');
+const videoFormatSelect = document.getElementById('videoFormat');
 const convertVideoButton = document.getElementById('convertVideo');
 const videoProgressWrap = document.getElementById('videoProgressWrap');
 const videoStatus = document.getElementById('videoStatus');
@@ -12,6 +13,31 @@ const videoDownload = document.getElementById('videoDownload');
 let selectedVideoFile = null;
 let videoObjectUrl = null;
 let videoDownloadUrl = null;
+
+function getCodecOptions(format, hasAudio) {
+  if (format === 'mp4') {
+    return hasAudio
+      ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4']
+      : ['video/mp4;codecs=avc1.42E01E', 'video/mp4'];
+  }
+  return hasAudio
+    ? ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm']
+    : ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'];
+}
+
+function supportsVideoFormat(format) {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return false;
+  return [...getCodecOptions(format, true), ...getCodecOptions(format, false)]
+    .some(type => MediaRecorder.isTypeSupported(type));
+}
+
+videoFormatSelect.querySelectorAll('option').forEach(option => {
+  if (!supportsVideoFormat(option.value)) option.hidden = true;
+});
+if (videoFormatSelect.selectedOptions[0] && videoFormatSelect.selectedOptions[0].hidden) {
+  const firstSupported = [...videoFormatSelect.options].find(option => !option.hidden);
+  if (firstSupported) videoFormatSelect.value = firstSupported.value;
+}
 
 function formatSize(bytes) {
   return bytes < 1024 * 1024
@@ -25,6 +51,8 @@ function clearVideoDownload() {
   if (videoDownloadUrl) URL.revokeObjectURL(videoDownloadUrl);
   videoDownloadUrl = null;
 }
+
+videoFormatSelect.addEventListener('change', clearVideoDownload);
 
 function formatDuration(seconds) {
   const minutes = Math.floor(seconds / 60);
@@ -71,7 +99,7 @@ videoInput.addEventListener('change', async event => {
     videoFileInfo.textContent = `${file.name} · ${videoPreview.videoWidth} × ${videoPreview.videoHeight} · ${formatDuration(videoPreview.duration)} · ${formatSize(file.size)}`;
     videoPreviewWrap.classList.remove('hidden');
     videoError.classList.add('hidden');
-    if (typeof MediaRecorder === 'undefined' || typeof videoPreview.captureStream !== 'function') {
+    if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function' || typeof videoPreview.captureStream !== 'function') {
       videoError.textContent = t('video.error.unsupported');
       videoError.classList.remove('hidden');
       return;
@@ -109,17 +137,14 @@ convertVideoButton.addEventListener('click', async () => {
     }
     sourceStream = videoPreview.captureStream();
     const hasAudio = sourceStream.getAudioTracks().length > 0;
-    const codecOptions = hasAudio
-      ? ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus']
-      : ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'];
+    const format = videoFormatSelect.value;
+    const codecOptions = getCodecOptions(format, hasAudio);
     const mimeType = codecOptions.find(type => {
-      const decoderType = type.includes(';codecs=')
-        ? type.replace(';codecs=', '; codecs="') + '"'
-        : type;
-      return MediaRecorder.isTypeSupported(type) && videoPreview.canPlayType(decoderType) !== '';
+      return MediaRecorder.isTypeSupported(type);
     });
     if (!mimeType) {
-      throw new Error(hasAudio ? t('video.error.unsupportedAudio') : t('video.error.unsupportedWebm'));
+      const errorKey = format === 'mp4' ? 'video.error.unsupportedMp4' : 'video.error.unsupportedWebm';
+      throw new Error(hasAudio ? t('video.error.unsupportedAudio') : t(errorKey));
     }
     recorder = new MediaRecorder(sourceStream, { mimeType });
     const chunks = [];
@@ -152,7 +177,7 @@ convertVideoButton.addEventListener('click', async () => {
     const baseName = selectedVideoFile.name.replace(/\.[^.]+$/, '');
     videoDownloadUrl = URL.createObjectURL(blob);
     videoDownload.href = videoDownloadUrl;
-    videoDownload.download = `${baseName}.webm`;
+    videoDownload.download = `${baseName}.${format}`;
     videoDownload.textContent = t('video.download');
     videoDownload.classList.remove('hidden');
     videoProgressBar.style.width = '100%';

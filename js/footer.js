@@ -25,6 +25,8 @@ footerMount.outerHTML = `
           <a href="calculators.html" data-i18n="nav.calculators" class="hover:text-blue-700">คำนวณ</a>
           <a href="health.html" data-i18n="nav.health" class="hover:text-blue-700">สุขภาพ</a>
           <a href="finance.html" data-i18n="nav.finance" class="hover:text-blue-700">การเงิน</a>
+          <a href="text-tools.html" data-i18n="nav.text" class="hover:text-blue-700">ข้อความ</a>
+          <a href="password-generator.html" data-i18n="nav.security" class="hover:text-blue-700">ความปลอดภัย</a>
           <a href="contact.html" data-i18n="footer.contactLink" class="hover:text-blue-700">ติดต่อเรา</a>
           <a href="privacy.html" data-i18n="footer.privacyLink" class="hover:text-blue-700">นโยบายความเป็นส่วนตัว</a>
         </nav>
