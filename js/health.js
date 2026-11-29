@@ -2,6 +2,8 @@ const bmiForm = document.getElementById('bmiCalculator');
 const bmiResult = document.getElementById('bmiResult');
 const waterForm = document.getElementById('waterCalculator');
 const waterResult = document.getElementById('waterResult');
+const periodForm = document.getElementById('periodCalculator');
+const periodResult = document.getElementById('periodResult');
 const resultLocale = document.documentElement.lang === 'th' ? 'th-TH' : 'en-US';
 
 function showHealthMessage(element, message, isError = false) {
@@ -64,6 +66,57 @@ if (waterForm && waterResult) {
     showHealthMessage(waterResult, t('health.water.result', {
       min: formatHealthNumber(minimumLiters),
       max: formatHealthNumber(maximumLiters)
+    }));
+  });
+}
+
+if (periodForm && periodResult) {
+  const periodLastDate = document.getElementById('periodLastDate');
+  if (periodLastDate) {
+    const today = new Date();
+    const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    periodLastDate.max = localToday;
+  }
+
+  periodForm.addEventListener('input', () => showHealthMessage(periodResult, ''));
+
+  periodForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const lastPeriodValue = document.getElementById('periodLastDate').value;
+    const cycleLength = Number(document.getElementById('periodCycleLength').value);
+    if (!lastPeriodValue || !Number.isInteger(cycleLength) || cycleLength < 21 || cycleLength > 45) {
+      showHealthMessage(periodResult, t('health.period.error'), true);
+      return;
+    }
+
+    const [year, month, day] = lastPeriodValue.split('-').map(Number);
+    const lastPeriod = new Date(year, month - 1, day);
+    if (Number.isNaN(lastPeriod.getTime()) || lastPeriod > new Date()) {
+      showHealthMessage(periodResult, t('health.period.error'), true);
+      return;
+    }
+
+    const addDays = (date, days) => {
+      const result = new Date(date);
+      result.setDate(result.getDate() + days);
+      return result;
+    };
+    const formatDate = date => new Intl.DateTimeFormat(resultLocale, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(date);
+
+    const nextPeriod = addDays(lastPeriod, cycleLength);
+    const ovulation = addDays(nextPeriod, -14);
+    const fertileStart = addDays(ovulation, -5);
+    const fertileEnd = addDays(ovulation, 1);
+
+    showHealthMessage(periodResult, t('health.period.result', {
+      next: formatDate(nextPeriod),
+      ovulation: formatDate(ovulation),
+      fertileStart: formatDate(fertileStart),
+      fertileEnd: formatDate(fertileEnd)
     }));
   });
 }
